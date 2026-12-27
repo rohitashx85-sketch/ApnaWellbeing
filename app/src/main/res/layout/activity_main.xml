@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F3F4F6"
+    android:padding="16dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="ApnaWellbeing"
+            android:textSize="26sp"
+            android:textStyle="bold"
+            android:textColor="#111827"
+            android:layout_marginBottom="16dp"/>
+
+        <!-- Step Counter Card -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="#FFFFFF"
+            android:orientation="vertical"
+            android:padding="16dp"
+            android:layout_marginBottom="12dp">
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Daily Steps (Live Sensor)"
+                android:textStyle="bold"
+                android:textColor="#4B5563"/>
+            <TextView
+                android:id="@+id/tvSteps"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Steps: 0"
+                android:textSize="24sp"
+                android:textStyle="bold"
+                android:textColor="#2563EB"
+                android:layout_marginTop="4dp"/>
+        </LinearLayout>
+
+        <!-- Location Card -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="#FFFFFF"
+            android:orientation="vertical"
+            android:padding="16dp"
+            android:layout_marginBottom="12dp">
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Real-Time GPS Location"
+                android:textStyle="bold"
+                android:textColor="#4B5563"/>
+            <TextView
+                android:id="@+id/tvLocation"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Location: Waiting..."
+                android:textSize="16sp"
+                android:textColor="#111827"
+                android:layout_marginTop="4dp"/>
+            <Button
+                android:id="@+id/btnRefreshLocation"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Update Location"
+                android:layout_marginTop="8dp"/>
+        </LinearLayout>
+
+        <!-- Screen Time Card -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="#FFFFFF"
+            android:orientation="vertical"
+            android:padding="16dp"
+            android:layout_marginBottom="12dp">
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="App-wise Screen Time (Today)"
+                android:textStyle="bold"
+                android:textColor="#4B5563"/>
+            <Button
+                android:id="@+id/btnUsageAccess"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Grant Usage Access &amp; Load"
+                android:layout_marginTop="8dp"/>
+            <TextView
+                android:id="@+id/tvUsage"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Permission allow karne ke baad yahan aapka real screen time dikhega."
+                android:textSize="14sp"
+                android:textColor="#374151"
+                android:layout_marginTop="8dp"/>
+        </LinearLayout>
+
+        <!-- Parental Control PIN Card -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="#FFFFFF"
+            android:orientation="vertical"
+            android:padding="16dp">
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Parental Control (Take Control)"
+                android:textStyle="bold"
+                android:textColor="#4B5563"/>
+            <EditText
+                android:id="@+id/etPin"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Enter 4-digit PIN (Demo: 1234)"
+                android:inputType="numberPassword"
+                android:maxLength="4"/>
+            <Button
+                android:id="@+id/btnUnlock"
+                android:layout_width="wrap_
+              
