@@ -483,4 +483,17 @@ class MainActivity : AppCompatActivity(), SensorEventListener {
             val total = event.values[0].toInt()
             val prefs = getSharedPreferences("apna_prefs", Context.MODE_PRIVATE)
             val today = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).format(Date())
-            val savedDate = pr
+            val savedDate = prprefs.getString("step_date", "")
+            var baseline = prefs.getInt("step_baseline", -1)
+            if (savedDate != today || baseline == -1 || total < baseline) {
+                baseline = total
+                prefs.edit().putString("step_date", today).putInt("step_baseline", baseline).apply()
+            }
+            val todaySteps = (total - baseline).coerceAtLeast(0)
+            tvSteps.text = NumberFormat.getNumberInstance(Locale("en", "IN")).format(todaySteps)
+        }
+    }
+
+    override fun onAccuracyChanged(sensor: Sensor?, accuracy: Int) {}
+}
+
