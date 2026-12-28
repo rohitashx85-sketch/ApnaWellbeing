@@ -133,7 +133,6 @@ class MainActivity : AppCompatActivity(), SensorEventListener {
 
         tvDateSubtitle.text = SimpleDateFormat("EEEE, d MMM yyyy", Locale.getDefault()).format(Date())
 
-        // Setup OpenStreetMap
         mapView.setTileSource(TileSourceFactory.MAPNIK)
         mapView.setMultiTouchControls(true)
         mapView.controller.setZoom(15.0)
@@ -483,17 +482,5 @@ class MainActivity : AppCompatActivity(), SensorEventListener {
             val total = event.values[0].toInt()
             val prefs = getSharedPreferences("apna_prefs", Context.MODE_PRIVATE)
             val today = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).format(Date())
-            val savedDate = prprefs.getString("step_date", "")
-            var baseline = prefs.getInt("step_baseline", -1)
-            if (savedDate != today || baseline == -1 || total < baseline) {
-                baseline = total
-                prefs.edit().putString("step_date", today).putInt("step_baseline", baseline).apply()
-            }
-            val todaySteps = (total - baseline).coerceAtLeast(0)
-            tvSteps.text = NumberFormat.getNumberInstance(Locale("en", "IN")).format(todaySteps)
-        }
-    }
-
-    override fun onAccuracyChanged(sensor: Sensor?, accuracy: Int) {}
-}
-
+            val savedDate = prefs.getString("step_date", "")
+            
